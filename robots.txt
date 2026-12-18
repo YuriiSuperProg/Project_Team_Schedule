@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yuriisuperprog.github.io/Project_Team_Schedule/sitemap.xml
