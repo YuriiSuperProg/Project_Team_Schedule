@@ -1,399 +1,414 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta name="google-site-verification" content="2nZCeHunQ0ciSE2pO_uha-6Cfp8rZwvrt9LMSdzj_Do" />
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta name="google-site-verification" content="2nZCeHunQ0ciSE2pO_uha-6Cfp8rZwvrt9LMSdzj_Do" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Пара Звёзд — электронное расписание ВФ ВолГУ</title>
+    <title>Пара Звёзд — электронное расписание ВФ ВолГУ</title>
 
-  <meta name="description" content="Пара Звёзд — удобное электронное расписание ВФ ВолГУ для студентов и преподавателей. Просматривайте расписание занятий онлайн и пользуйтесь VK-ботом.">
+    <meta
+      name="description"
+      content="Пара Звёзд — удобное электронное расписание ВФ ВолГУ для студентов и преподавателей. Просматривайте расписание занятий онлайн и пользуйтесь VK-ботом."
+    />
 
-  <link rel="canonical" href="https://yuriisuperprog.github.io/Project_Team_Schedule/">
+    <link rel="canonical" href="https://yuriisuperprog.github.io/Project_Team_Schedule/" />
 
-  <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="stylesheet" href="style.css" />
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Пара Звёзд">
-  <meta property="og:title" content="Пара Звёзд — электронное расписание ВФ ВолГУ">
-  <meta property="og:description" content="Удобное электронное расписание ВФ ВолГУ для студентов и преподавателей.">
-  <meta property="og:url" content="https://yuriisuperprog.github.io/Project_Team_Schedule/">
-  <meta property="og:image" content="https://yuriisuperprog.github.io/Project_Team_Schedule/img/preview.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-</head>
-<body>
-  <div class="page-bg"></div>
-  <div class="bg-decor" aria-hidden="true">
-    <span class="blob blob-1"></span>
-    <span class="blob blob-2"></span>
-    <span class="blob blob-3"></span>
-  </div>
-  <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
-  <div class="bg-sparkles" id="bgSparkles" aria-hidden="true"></div>
-  <div class="star-field" id="starField" aria-hidden="true"></div>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Пара Звёзд" />
+    <meta property="og:title" content="Пара Звёзд — электронное расписание ВФ ВолГУ" />
+    <meta property="og:description" content="Удобное электронное расписание ВФ ВолГУ для студентов и преподавателей." />
+    <meta property="og:url" content="https://yuriisuperprog.github.io/Project_Team_Schedule/" />
+    <meta property="og:image" content="https://yuriisuperprog.github.io/Project_Team_Schedule/img/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </head>
+  <body>
+    <div class="page-bg"></div>
+    <div class="bg-decor" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+    <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
+    <div class="bg-sparkles" id="bgSparkles" aria-hidden="true"></div>
+    <div class="star-field" id="starField" aria-hidden="true"></div>
 
-  <header>
-    <div class="container nav">
-      <a href="index.html" class="logo">
-        <div class="logo-icon-wrap">
-          <span class="logo-icon">🎓</span>
-        </div>
-        <div class="logo-text">
-          <b>ПараЗвёзд <span class="star-sparkle">✨</span></b>
-          <small>Расписание ВФ ВолГУ</small>
-        </div>
-      </a>
-      <div class="nav-actions">
-        <button class="nav-burger-btn" id="menuBtn" aria-label="Меню">
-          <div class="burger-icon">
-            <span></span><span></span><span></span>
+    <header>
+      <div class="container nav">
+        <a href="index.html" class="logo">
+          <div class="logo-icon-wrap">
+            <span class="logo-icon">🎓</span>
           </div>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ПОЛНОЭКРАННОЕ МЕНЮ -->
-  <div class="fullscreen-menu" id="mobileMenu">
-    <button class="fs-close-btn" id="closeMenuBtn" aria-label="Закрыть меню">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M18 6L6 18M6 6l12 12"/>
-      </svg>
-    </button>
-
-    <div class="fs-menu-content">
-      <nav class="fs-nav">
-        <a href="#about" class="fs-link" style="--i: 1;">О проекте</a>
-        <a href="#ecosystem" class="fs-link" style="--i: 2;">Платформы</a>
-        <a href="#team" class="fs-link" style="--i: 3;">Команда</a>
-      </nav>
-      <div class="fs-actions">
-        <a href="schedule.html" class="fs-btn-main">Расписание</a>
-        <button class="fs-theme-btn" id="themeToggle">
-          <span id="themeIcon">🌑</span> Сменить тему
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <section class="hero">
-    <div class="container">
-      <div class="hero-badge">Проект команды</div>
-      <h1>Пара Звёзд —<br>электронное расписание ВФ ВолГУ</h1>
-      <p>Удобное расписание занятий для студентов и преподавателей Волжского филиала ВолГУ. Просматривайте пары, аудитории и преподавателей онлайн.</p>
-      <div class="hero-buttons">
-        <a href="#team" class="btn btn-ghost">О команде</a>
-        <a href="schedule.html" class="btn btn-primary">Открыть расписание →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="intro">
-    <div class="container">
-      <div class="intro-card">
-        <div class="intro-mark">“</div>
-        <p class="intro-greeting">Здравствуйте, дорогие друзья!</p>
-        <p class="intro-text">
-          <span class="bold">Быстрее быстрого, скорее скорого! Всегда только газ 😎 !</span>
-          А тормоз только для отдыха... Шутка! Для отдыха есть перемена.
-          Мы собрались вместе, чтобы сделать одно простое дело:
-          избавить студентов и преподавателей от бумажной путаницы
-          и подарить им расписание, которое действительно удобно.
-        </p>
-        <div class="intro-sign-wrap">
-          <a href="schedule.html" class="intro-sign">Представляем вам наш проект →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">О проекте</h2>
-        <p class="section-sub">Что мы делаем и зачем</p>
-      </div>
-      <div class="about-grid">
-        <div class="about-item">
-          <div class="num">01</div>
-          <h3>Актуальное расписание</h3>
-          <p>Все пары, аудитории и преподаватели — в одном интерфейсе.</p>
-        </div>
-        <div class="about-item">
-          <div class="num">02</div>
-          <h3>Без бумаг и звонков</h3>
-          <p>Изменения видны всем сразу. Никаких непонятных таблиц.</p>
-        </div>
-        <div class="about-item">
-          <div class="num">03</div>
-          <h3>Для всех участников</h3>
-          <p>Студенты и преподаватели видят то, что нужно именно им.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ЭКОСИСТЕМА -->
-  <section id="ecosystem">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Экосистема</h2>
-        <p class="section-sub">Выбери удобный формат</p>
-      </div>
-
-      <!-- МОБИЛЬНЫЙ ХАБ -->
-      <div class="eco-mobile-hub" id="ecoMobileHub">
-        <div class="emh-nav">
-          <button class="emh-btn active" data-target="web">
-            <div class="emh-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <span class="emh-label">Web / iOS</span>
+          <div class="logo-text">
+            <b>ПараЗвёзд <span class="star-sparkle">✨</span></b>
+            <small>Расписание ВФ ВолГУ</small>
+          </div>
+        </a>
+        <div class="nav-actions">
+          <button class="nav-burger-btn" id="menuBtn" aria-label="Меню">
+            <div class="burger-icon"><span></span><span></span><span></span></div>
           </button>
-
-          <button class="emh-btn" data-target="vk">
-            <div class="emh-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.818.605.422 1.064.33 1.064.33l2.137-.03s1.117-.07.587-.953c-.043-.072-.308-.66-1.58-1.868-1.326-1.26-1.148-1.055.448-3.234.972-1.327 1.36-2.138 1.239-2.485-.116-.33-.84-.24-.84-.24l-2.407.015s-.178-.025-.31.056c-.13.08-.212.265-.212.265s-.38 1.03-.885 1.905c-1.065 1.854-1.492 1.951-1.666 1.837-.404-.265-.303-1.07-.303-1.642 0-1.786.267-2.53-.52-2.723-.26-.064-.452-.106-1.117-.113-.853-.01-1.573.003-1.982.207-.272.136-.482.44-.354.457.158.022.516.098.706.363.245.343.235 1.113.235 1.113s.14 2.104-.327 2.365c-.32.178-.76-.185-1.7-1.844 0 0-.47-.825-.85-1.735-.09-.214-.215-.42-.402-.516-.228-.115-.563-.148-.563-.148l-2.287.014s-.343.01-.47.162c-.111.136-.008.416-.008.416s1.79 4.262 3.816 6.407c1.858 1.966 3.967 1.838 3.967 1.838h.955z"/>
-              </svg>
-            </div>
-            <span class="emh-label">VK</span>
-          </button>          
-        </div>
-
-        <div class="emh-content" id="emhContent">
-          <h3 class="emh-title" id="emhTitle">Web / PWA</h3>
-          <p class="emh-desc" id="emhDesc">Работает в браузере. Можно установить на iPhone как приложение.</p>
-          <button class="emh-cta" id="emhCta" onclick="openIosInstallModal(event)">Как установить?</button>
         </div>
       </div>
+    </header>
 
-      <!-- ДЕСКТОПНЫЕ КАРТОЧКИ -->
-      <div class="eco-carousel-wrap">
-        <div class="eco-grid" id="ecoGrid">
+    <!-- ПОЛНОЭКРАННОЕ МЕНЮ -->
+    <div class="fullscreen-menu" id="mobileMenu">
+      <button class="fs-close-btn" id="closeMenuBtn" aria-label="Закрыть меню">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
 
-          <!-- VK -->
-          <div class="eco-card" data-color="#0077FF">
-            <div class="eco-preview">
-              <div class="mockup-vk">
-                <div class="vk-header">
-                  <div class="vk-avatar">B</div>
-                  <div class="vk-title">
-                    <b>ПараЗвёзд</b>
-                    <span>ВКонтакте</span>
-                  </div>
-                </div>
-                <div class="vk-chat-bg">
-                  <div class="vk-message">
-                    <div class="vk-msg-author">ПараЗвёзд</div>
-                    <div class="vk-msg-text">
-                      📅 <b>Расписание на неделю</b><br><br>
-                      👥 <b>ИСП-241</b><br><br>
-                      ⭐️⭐️ Понедельник · 19.10<br>
-                      2 Пара. 10:10 — 11:40<br>
-                      Разработка мобильных приложений (лаб.)<br>
-                      Ауд. 1-36; Преп. Леонтьев Д.А.<br><br>
-                      3 Пара. 12:10 — 13:40<br>
-                      Разработка программных модулей (лаб.)<br>
-                      Ауд. 1-02; Преп. Донскова Д.А.
+      <div class="fs-menu-content">
+        <nav class="fs-nav">
+          <a href="#about" class="fs-link" style="--i: 1">О проекте</a>
+          <a href="#ecosystem" class="fs-link" style="--i: 2">Платформы</a>
+          <a href="#team" class="fs-link" style="--i: 3">Команда</a>
+        </nav>
+        <div class="fs-actions">
+          <a href="schedule.html" class="fs-btn-main">Расписание</a>
+          <button class="fs-theme-btn" id="themeToggle"><span id="themeIcon">🌑</span> Сменить тему</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">Проект команды</div>
+        <h1>Пара Звёзд —<br />электронное расписание ВФ ВолГУ</h1>
+        <p>
+          Удобное расписание занятий для студентов и преподавателей Волжского филиала ВолГУ. Просматривайте пары, аудитории и преподавателей
+          онлайн.
+        </p>
+        <div class="hero-buttons">
+          <a href="#team" class="btn btn-ghost">О команде</a>
+          <a href="schedule.html" class="btn btn-primary">Открыть расписание →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="container">
+        <div class="intro-card">
+          <div class="intro-mark">“</div>
+          <p class="intro-greeting">Здравствуйте, дорогие друзья!</p>
+          <p class="intro-text">
+            <span class="bold">Быстрее быстрого, скорее скорого! Всегда только газ 😎 !</span>
+            А тормоз только для отдыха... Шутка! Для отдыха есть перемена. Мы собрались вместе, чтобы сделать одно простое дело: избавить
+            студентов и преподавателей от бумажной путаницы и подарить им расписание, которое действительно удобно.
+          </p>
+          <div class="intro-sign-wrap">
+            <a href="schedule.html" class="intro-sign">Представляем вам наш проект →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">О проекте</h2>
+          <p class="section-sub">Что мы делаем и зачем</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-item">
+            <div class="num">01</div>
+            <h3>Актуальное расписание</h3>
+            <p>Все пары, аудитории и преподаватели — в одном интерфейсе.</p>
+          </div>
+          <div class="about-item">
+            <div class="num">02</div>
+            <h3>Без бумаг и звонков</h3>
+            <p>Изменения видны всем сразу. Никаких непонятных таблиц.</p>
+          </div>
+          <div class="about-item">
+            <div class="num">03</div>
+            <h3>Для всех участников</h3>
+            <p>Студенты и преподаватели видят то, что нужно именно им.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКОСИСТЕМА -->
+    <section id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Экосистема</h2>
+          <p class="section-sub">Выбери удобный формат</p>
+        </div>
+
+        <!-- МОБИЛЬНЫЙ ХАБ -->
+        <div class="eco-mobile-hub" id="ecoMobileHub">
+          <div class="emh-nav">
+            <button class="emh-btn active" data-target="web">
+              <div class="emh-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <span class="emh-label">Web / iOS</span>
+            </button>
+
+            <button class="emh-btn" data-target="vk">
+              <div class="emh-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.818.605.422 1.064.33 1.064.33l2.137-.03s1.117-.07.587-.953c-.043-.072-.308-.66-1.58-1.868-1.326-1.26-1.148-1.055.448-3.234.972-1.327 1.36-2.138 1.239-2.485-.116-.33-.84-.24-.84-.24l-2.407.015s-.178-.025-.31.056c-.13.08-.212.265-.212.265s-.38 1.03-.885 1.905c-1.065 1.854-1.492 1.951-1.666 1.837-.404-.265-.303-1.07-.303-1.642 0-1.786.267-2.53-.52-2.723-.26-.064-.452-.106-1.117-.113-.853-.01-1.573.003-1.982.207-.272.136-.482.44-.354.457.158.022.516.098.706.363.245.343.235 1.113.235 1.113s.14 2.104-.327 2.365c-.32.178-.76-.185-1.7-1.844 0 0-.47-.825-.85-1.735-.09-.214-.215-.42-.402-.516-.228-.115-.563-.148-.563-.148l-2.287.014s-.343.01-.47.162c-.111.136-.008.416-.008.416s1.79 4.262 3.816 6.407c1.858 1.966 3.967 1.838 3.967 1.838h.955z"
+                  />
+                </svg>
+              </div>
+              <span class="emh-label">VK</span>
+            </button>
+          </div>
+
+          <div class="emh-content" id="emhContent">
+            <h3 class="emh-title" id="emhTitle">Web / PWA</h3>
+            <p class="emh-desc" id="emhDesc">Работает в браузере. Можно установить на iPhone как приложение.</p>
+            <button class="emh-cta" id="emhCta" onclick="openIosInstallModal(event)">Как установить?</button>
+          </div>
+        </div>
+
+        <!-- ДЕСКТОПНЫЕ КАРТОЧКИ -->
+        <div class="eco-carousel-wrap">
+          <div class="eco-grid" id="ecoGrid">
+            <!-- VK -->
+            <div class="eco-card" data-color="#0077FF">
+              <div class="eco-preview">
+                <div class="mockup-vk">
+                  <div class="vk-header">
+                    <div class="vk-avatar">B</div>
+                    <div class="vk-title">
+                      <b>ПараЗвёзд</b>
+                      <span>ВКонтакте</span>
                     </div>
                   </div>
-                  <div class="vk-buttons">
-                    <div class="vk-btn">📖 Посмотреть расписание</div>
-                    <div class="vk-btn">⚙️ Настройки</div>
+                  <div class="vk-chat-bg">
+                    <div class="vk-message">
+                      <div class="vk-msg-author">ПараЗвёзд</div>
+                      <div class="vk-msg-text">
+                        📅 <b>Расписание на неделю</b><br /><br />
+                        👥 <b>ИСП-241</b><br /><br />
+                        ⭐️⭐️ Понедельник · 19.10<br />
+                        2 Пара. 10:10 — 11:40<br />
+                        Разработка мобильных приложений (лаб.)<br />
+                        Ауд. 1-36; Преп. Леонтьев Д.А.<br /><br />
+                        3 Пара. 12:10 — 13:40<br />
+                        Разработка программных модулей (лаб.)<br />
+                        Ауд. 1-02; Преп. Донскова Д.А.
+                      </div>
+                    </div>
+                    <div class="vk-buttons">
+                      <div class="vk-btn">📖 Посмотреть расписание</div>
+                      <div class="vk-btn">⚙️ Настройки</div>
+                    </div>
                   </div>
                 </div>
               </div>
+              <div class="eco-text">
+                <h3>VK-бот</h3>
+                <p>Уведомления и расписание во ВКонтакте</p>
+                <a href="https://vk.ru/vfstudentbot" class="eco-btn">Перейти</a>
+              </div>
             </div>
-            <div class="eco-text">
-              <h3>VK-бот</h3>
-              <p>Уведомления и расписание во ВКонтакте</p>
-              <a href="https://vk.ru/vfstudentbot" class="eco-btn">Перейти</a>
+          </div>
+          <div class="eco-dots" id="ecoDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МОДАЛКА ИНСТРУКЦИИ ДЛЯ iOS -->
+    <div class="install-modal" id="iosInstallModal">
+      <div class="install-window">
+        <button class="install-close" id="closeInstallBtn">✕</button>
+        <div class="install-icon">🍏</div>
+        <h3>Установка на iPhone</h3>
+        <p class="install-subtitle">Это займёт 5 секунд. Работает только в <b>Safari</b>.</p>
+
+        <div class="install-steps">
+          <div class="step">
+            <div class="step-visual">🧭</div>
+            <div class="step-text">
+              <b>1. Откройте сайт в Safari</b>
+              <span>Скопируйте ссылку и вставьте в адресную строку Safari.</span>
             </div>
           </div>
 
+          <div class="step">
+            <div class="step-visual">📤</div>
+            <div class="step-text">
+              <b>2. Нажмите «Поделиться»</b>
+              <span>Кнопка внизу экрана (квадрат со стрелочкой вверх).</span>
+            </div>
+          </div>
 
+          <div class="step">
+            <div class="step-visual">➕</div>
+            <div class="step-text">
+              <b>3. Выберите «На экран "Домой"»</b>
+              <span>Прокрутите список вниз, если не видите.</span>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-visual">✅</div>
+            <div class="step-text">
+              <b>4. Нажмите «Добавить»</b>
+              <span>Готово! Иконка появится на рабочем столе.</span>
+            </div>
+          </div>
         </div>
-        <div class="eco-dots" id="ecoDots"></div>
+
+        <button class="install-done-btn" id="installDoneBtn">Всё понятно</button>
       </div>
     </div>
-  </section>
 
-  <!-- МОДАЛКА ИНСТРУКЦИИ ДЛЯ iOS -->
-  <div class="install-modal" id="iosInstallModal">
-    <div class="install-window">
-      <button class="install-close" id="closeInstallBtn">✕</button>
-      <div class="install-icon">🍏</div>
-      <h3>Установка на iPhone</h3>
-      <p class="install-subtitle">Это займёт 5 секунд. Работает только в <b>Safari</b>.</p>
-      
-      <div class="install-steps">
-        <div class="step">
-          <div class="step-visual">🧭</div>
-          <div class="step-text">
-            <b>1. Откройте сайт в Safari</b>
-            <span>Скопируйте ссылку и вставьте в адресную строку Safari.</span>
-          </div>
+    <section id="team">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Команда</h2>
+          <p class="section-sub">Четыре человека, которые это делают</p>
         </div>
-        
-        <div class="step">
-          <div class="step-visual">📤</div>
-          <div class="step-text">
-            <b>2. Нажмите «Поделиться»</b>
-            <span>Кнопка внизу экрана (квадрат со стрелочкой вверх).</span>
-          </div>
-        </div>
-        
-        <div class="step">
-          <div class="step-visual">➕</div>
-          <div class="step-text">
-            <b>3. Выберите «На экран "Домой"»</b>
-            <span>Прокрутите список вниз, если не видите.</span>
-          </div>
-        </div>
-        
-        <div class="step">
-          <div class="step-visual">✅</div>
-          <div class="step-text">
-            <b>4. Нажмите «Добавить»</b>
-            <span>Готово! Иконка появится на рабочем столе.</span>
-          </div>
+        <div class="team-grid">
+          <article class="member member--blue">
+            <div class="photo">
+              <img src="img/1.jpg" alt="Разработчик" />
+            </div>
+            <div class="member-body">
+              <h3>Юрий</h3>
+              <div class="role">Разработчик сайта, тестировщик</div>
+              <div class="team-socials">
+                <a href="https://vk.ru/id566690820" target="_blank" class="social-btn vk" title="ВКонтакте"></a>
+                <a href="https://github.com/YuriiSuperProg" target="_blank" class="social-btn gh" title="GitHub"></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="member member--blue-2">
+            <div class="photo">
+              <img src="img/2.jpg" alt="Разработчик" />
+            </div>
+            <div class="member-body">
+              <h3>Артур</h3>
+              <div class="role">Разработчик бота и приложения</div>
+              <div class="team-socials">
+                <a href="https://vk.ru/aptypmorgan" target="_blank" class="social-btn vk" title="ВКонтакте"></a>
+                <a href="https://github.com/APTYPMORGAN" target="_blank" class="social-btn gh" title="GitHub"></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="member member--soft">
+            <div class="photo">
+              <img src="img/4.jpg" alt="Разработчик" />
+            </div>
+            <div class="member-body">
+              <h3>Иван</h3>
+              <div class="role">Дизайнер</div>
+              <div class="team-socials">
+                <a href="https://vk.ru/crom0v" target="_blank" class="social-btn vk" title="ВКонтакте"></a>
+                <a href="https://github.com/VanyaOrlov2009" target="_blank" class="social-btn gh" title="GitHub"></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="member member--dark">
+            <div class="photo">
+              <img src="img/32.jpg" alt="Разработчик" />
+            </div>
+            <div class="member-body">
+              <h3>Димитрий</h3>
+              <div class="role">Создатель всех лабораторных работ</div>
+              <div class="team-socials">
+                <a href="https://vk.ru/virpitzstal" target="_blank" class="social-btn vk" title="ВКонтакте"></a>
+                <a href=" https://github.com/DmitriyPros" target="_blank" class="social-btn gh" title="GitHub"></a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
-      
-      <button class="install-done-btn" id="installDoneBtn">Всё понятно</button>
-    </div>
-  </div>
+    </section>
 
-  <section id="team">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Команда</h2>
-        <p class="section-sub">Четыре человека, которые это делают</p>
+    <section>
+      <div class="container">
+        <div class="cta">
+          <h2>Посмотрите расписание</h2>
+          <p>Переходите к сервису и оцените, как удобно может выглядеть ваше расписание.</p>
+          <a href="schedule.html" class="btn btn-primary">Перейти к расписанию →</a>
+        </div>
       </div>
-      <div class="team-grid">
+    </section>
 
-        <article class="member member--blue">
-          <div class="photo">
-            <img src="img/1.jpg" alt="Разработчик">
+    <footer>
+      <div class="container">
+        <div class="footer-support">
+          <h2>Остались вопросы?</h2>
+          <p>Напишите нам — мы всегда рады помочь студентам и преподавателям.</p>
+          <div class="footer-contact">
+            <a href="mailto:arturkuriev5@gmail.com" class="footer-btn" title="Написать на почту">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                width="18"
+                height="18"
+              >
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              arturkuriev5@gmail.com
+            </a>
           </div>
-          <div class="member-body">
-            <h3>Юрий</h3>
-            <div class="role">Разработчик сайта, тестировщик</div>
-            <div class="team-socials">
-              <a href="https://vk.ru/id566690820" target="_blank" class="social-btn vk" title="ВКонтакте"></a>
-              <a href="https://github.com/YuriiSuperProg" target="_blank" class="social-btn gh" title="GitHub"></a>
-            </div>
-          </div>
-        </article>
+        </div>
 
-        <article class="member member--blue-2">
-          <div class="photo">
-            <img src="img/2.jpg" alt="Разработчик">
-          </div>
-          <div class="member-body">
-            <h3>Артур</h3>
-            <div class="role">Разработчик бота и приложения</div>
-            <div class="team-socials">
-              <a href="https://vk.ru/aptypmorgan" target="_blank" class="social-btn vk" title="ВКонтакте"></a>
-              <a href="https://github.com/APTYPMORGAN" target="_blank" class="social-btn gh" title="GitHub"></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="member member--soft">
-          <div class="photo">
-            <img src="img/4.jpg" alt="Разработчик">
-          </div>
-          <div class="member-body">
-            <h3>Иван</h3>
-            <div class="role">Дизайнер</div>
-            <div class="team-socials">
-              <a href="https://vk.ru/crom0v" target="_blank" class="social-btn vk" title="ВКонтакте"></a>
-              <a href="https://github.com/VanyaOrlov2009" target="_blank" class="social-btn gh" title="GitHub"></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="member member--dark">
-          <div class="photo">
-            <img src="img/32.jpg" alt="Разработчик">
-          </div>
-          <div class="member-body">
-            <h3>Димитрий</h3>
-            <div class="role">Создатель всех лабораторных работ</div>
-            <div class="team-socials">
-              <a href="https://vk.ru/virpitzstal" target="_blank" class="social-btn vk" title="ВКонтакте"></a>
-              <a href=" https://github.com/DmitriyPros" target="_blank" class="social-btn gh" title="GitHub"></a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="cta">
-        <h2>Посмотрите расписание</h2>
-        <p>Переходите к сервису и оцените, как удобно может выглядеть ваше расписание.</p>
-        <a href="schedule.html" class="btn btn-primary">Перейти к расписанию →</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <div class="footer-support">
-        <h2>Остались вопросы?</h2>
-        <p>Напишите нам — мы всегда рады помочь студентам и преподавателям.</p>
-        <div class="footer-contact">
-          <a href="mailto:arturkuriev5@gmail.com" class="footer-btn" title="Написать на почту">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                 width="18" height="18">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
+        <div class="footer-bottom">
+          <div>© ПараЗвёзд 2026. Все права защищены.</div>
+          <a
+            href="#"
+            class="footer-up-btn"
+            onclick="
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              return false;
+            "
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 19V5M5 12l7-7 7 7" />
             </svg>
-            arturkuriev5@gmail.com
+            Наверх
           </a>
         </div>
       </div>
+    </footer>
 
-      <div class="footer-bottom">
-        <div>© ПараЗвёзд 2026. Все права защищены.</div>
-        <a href="#" class="footer-up-btn"
-           onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-               stroke-linejoin="round">
-            <path d="M12 19V5M5 12l7-7 7 7"/>
-          </svg>
-          Наверх
-        </a>
-      </div>
+    <!-- ОВЕРЛЕЙ И МОДАЛКА ДЛЯ ЭКОСИСТЕМЫ -->
+    <div class="eco-overlay" id="ecoOverlay" hidden></div>
+    <div class="eco-modal" id="ecoModal" hidden>
+      <button class="eco-modal__close" id="ecoModalClose">✕</button>
+      <div class="eco-modal__content" id="ecoModalContent"></div>
     </div>
-  </footer>
 
-  <!-- ОВЕРЛЕЙ И МОДАЛКА ДЛЯ ЭКОСИСТЕМЫ -->
-  <div class="eco-overlay" id="ecoOverlay" hidden></div>
-  <div class="eco-modal" id="ecoModal" hidden>
-    <button class="eco-modal__close" id="ecoModalClose">✕</button>
-    <div class="eco-modal__content" id="ecoModalContent"></div>
-  </div>
-
-  <script src="bg-particles.js"></script>
-  <script src="stars.js"></script>
-  <script src="script.js"></script>
-</body>
+    <script src="bg-particles.js"></script>
+    <script src="stars.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
